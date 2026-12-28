@@ -161,6 +161,54 @@ public class CosmosDbServiceTests
     }
 
     [Fact]
+    public async Task ProductsAreSortedWithOutOfStockItemsLast()
+    {
+        var products = new[]
+        {
+            new Product { Id = "out-of-stock", Stock = 0 },
+            new Product { Id = "available", Stock = 2 },
+            new Product { Id = "negative-stock", Stock = -1 }
+        };
+        SetupContainer(_products, 8);
+        SetupContainer(_orders, 4);
+        SetupProductResults(products);
+
+        var results = await CreateService().GetProductsAsync();
+
+        Assert.Equal(new[] { "available", "out-of-stock", "negative-stock" }, results.Select(p => p.Id));
+    }
+
+    [Fact]
+    public async Task HideOutOfStockFilterExcludesProductsWithoutStock()
+    {
+        var products = new[]
+        {
+            new Product { Id = "out-of-stock", Stock = 0 },
+            new Product { Id = "available", Stock = 2 },
+            new Product { Id = "negative-stock", Stock = -1 }
+        };
+        SetupContainer(_products, 8);
+        SetupContainer(_orders, 4);
+        SetupProductResults(products);
+
+        var results = await CreateService().GetProductsAsync(hideOutOfStock: true);
+
+        Assert.Equal(new[] { "available" }, results.Select(p => p.Id));
+    }
+
+    [Fact]
+    public void OutOfStockProductHasAvailabilityLabel()
+    {
+        var outOfStockProduct = new Product { Stock = 0 };
+        var availableProduct = new Product { Stock = 1 };
+
+        Assert.Equal("Out of Stock", outOfStockProduct.AvailabilityLabel);
+        Assert.Equal("badge bg-secondary", outOfStockProduct.AvailabilityBadgeClass);
+        Assert.Null(availableProduct.AvailabilityLabel);
+        Assert.Null(availableProduct.AvailabilityBadgeClass);
+    }
+
+    [Fact]
     public async Task MissingOrdersPreventsSeedingAndProductRequestRetriesInitialization()
     {
         var service = CreateService();
@@ -267,6 +315,19 @@ public class CosmosDbServiceTests
         iterator.SetupSequence(i => i.HasMoreResults).Returns(true).Returns(false);
         iterator.Setup(i => i.ReadNextAsync(It.IsAny<CancellationToken>())).ReturnsAsync(response.Object);
         container.Setup(c => c.GetItemQueryIterator<T>(
+                It.IsAny<string>(), It.IsAny<string>(), It.IsAny<QueryRequestOptions>()))
+            .Returns(iterator.Object);
+    }
+
+    private void SetupProductResults(IReadOnlyList<Product> products)
+    {
+        var response = new Mock<FeedResponse<Product>>();
+        response.Setup(r => r.Resource).Returns(products);
+        response.Setup(r => r.GetEnumerator()).Returns(() => products.GetEnumerator());
+        var iterator = new Mock<FeedIterator<Product>>();
+        iterator.SetupSequence(i => i.HasMoreResults).Returns(true).Returns(false);
+        iterator.Setup(i => i.ReadNextAsync(It.IsAny<CancellationToken>())).ReturnsAsync(response.Object);
+        _products.Setup(c => c.GetItemQueryIterator<Product>(
                 It.IsAny<string>(), It.IsAny<string>(), It.IsAny<QueryRequestOptions>()))
             .Returns(iterator.Object);
     }

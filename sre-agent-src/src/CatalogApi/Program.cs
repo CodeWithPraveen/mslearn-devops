@@ -120,10 +120,11 @@ app.MapGet("/health", async (CosmosDbService db, CancellationToken cancellationT
         : Results.Json(new { status = "unhealthy", timestamp = DateTime.UtcNow }, statusCode: 503);
 });
 
-// GET /products — list all products
-app.MapGet("/products", async (CosmosDbService db, CancellationToken cancellationToken) =>
+// GET /products — list products, with optional out-of-stock filtering
+app.MapGet("/products", async (
+    CosmosDbService db, CancellationToken cancellationToken, bool hideOutOfStock = false) =>
 {
-    var products = await db.GetProductsAsync(cancellationToken);
+    var products = await db.GetProductsAsync(hideOutOfStock, cancellationToken);
     return Results.Ok(products);
 });
 

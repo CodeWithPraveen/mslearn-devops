@@ -146,7 +146,12 @@ public class CosmosDbService
     }
 
     /// <summary>Returns all products in the container.</summary>
-    public async Task<IEnumerable<Product>> GetProductsAsync(CancellationToken cancellationToken = default)
+    public Task<IEnumerable<Product>> GetProductsAsync(CancellationToken cancellationToken = default) =>
+        GetProductsAsync(hideOutOfStock: false, cancellationToken);
+
+    /// <summary>Returns available products first, optionally excluding out-of-stock products.</summary>
+    public async Task<IEnumerable<Product>> GetProductsAsync(
+        bool hideOutOfStock, CancellationToken cancellationToken = default)
     {
         await InitializeAsync(cancellationToken);
         using var query = _productsContainer.GetItemQueryIterator<Product>("SELECT * FROM c");
@@ -156,7 +161,10 @@ public class CosmosDbService
             var response = await query.ReadNextAsync(cancellationToken);
             results.AddRange(response);
         }
-        return results;
+        var products = hideOutOfStock
+            ? results.Where(product => product.Stock > 0)
+            : results;
+        return products.OrderByDescending(product => product.Stock > 0);
     }
 
     /// <summary>Returns a single product by id (cross-partition query).</summary>
