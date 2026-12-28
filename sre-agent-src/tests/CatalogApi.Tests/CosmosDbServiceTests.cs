@@ -199,8 +199,13 @@ public class CosmosDbServiceTests
     [Fact]
     public void OutOfStockProductHasAvailabilityLabel()
     {
-        Assert.Equal("Out of Stock", new Product { Stock = 0 }.AvailabilityLabel);
-        Assert.Null(new Product { Stock = 1 }.AvailabilityLabel);
+        var outOfStockProduct = new Product { Stock = 0 };
+        var availableProduct = new Product { Stock = 1 };
+
+        Assert.Equal("Out of Stock", outOfStockProduct.AvailabilityLabel);
+        Assert.Equal("badge bg-secondary", outOfStockProduct.AvailabilityBadgeClass);
+        Assert.Null(availableProduct.AvailabilityLabel);
+        Assert.Null(availableProduct.AvailabilityBadgeClass);
     }
 
     [Fact]
