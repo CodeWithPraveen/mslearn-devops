@@ -1,3 +1,4 @@
+[![Board Status](https://dev.azure.com/CodeWithPraveen/a466cfcb-d8fe-42ed-a157-c15926976d96/0734ab10-0e75-47cd-a0fa-db0d7e601b57/_apis/work/boardbadge/79abf8cf-0dc7-401c-81de-236e911b70db)](https://dev.azure.com/CodeWithPraveen/a466cfcb-d8fe-42ed-a157-c15926976d96/_boards/board/t/0734ab10-0e75-47cd-a0fa-db0d7e601b57/Microsoft.RequirementCategory)
 # Get Started with DevOps, DevSecOps, SRE, and Platform Engineering
 
 Welcome! This repository contains all the instructions and resources needed to complete hands-on exercises from the **DevOps learning paths** on [Microsoft Learn](https://learn.microsoft.com/).
