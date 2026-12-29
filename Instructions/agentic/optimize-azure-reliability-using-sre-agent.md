@@ -152,7 +152,7 @@ In this task, you will use go through the Azure SRE Agent initial setup and conf
 
 In this task, you use the deployed SRE Agent as the AI assistant to investigate the outage, verify, reason and suggest a solution. You will then use human-in-the-loop approval to allow Azure SRE Agent to run Azure CLI commands to restore the API to a healthy state.
 
-1. From the **Azure SRE Agent / srelabagent** page, you are greated with a **welcome message** *Hey <account>, let's get to know each other*
+1. From the **Azure SRE Agent / srelabagent** page, you are greeted with a **welcome message** *Hey <account>, let's get to know each other*
 2. Also notice several **az cli** commands the agent executed, to get insights on the resource group and resources context
 3. The agent collected context information and provides you with a summary, similar to below example:
 
