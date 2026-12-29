@@ -135,7 +135,7 @@ In this task, you will use go through the Azure SRE Agent initial setup and conf
 > **Note**: This task should take only a few minutes
 
 6. Once you get notified about "Deployment succeeded", select **Set up your agent**
-7. This brings you to the **More context. Better investigations** page. This is where yo add more context to the SRE agent.
+7. This brings you to the **More context. Better investigations** page. This is where you add more context to the SRE agent.
 8. Select **Azure Resources**
 9. From the **Add Azure resources** popup window, select **Choose resource groups**
 10. Select **Next**
@@ -152,7 +152,7 @@ In this task, you will use go through the Azure SRE Agent initial setup and conf
 
 In this task, you use the deployed SRE Agent as the AI assistant to investigate the outage, verify, reason and suggest a solution. You will then use human-in-the-loop approval to allow Azure SRE Agent to run Azure CLI commands to restore the API to a healthy state.
 
-1. From the **Azure SRE Agent / srelabagent** page, you are greated with a **welcome message** *Hey <account>, let's get to know each other*
+1. From the **Azure SRE Agent / srelabagent** page, you are greeted with a **welcome message** *Hey <account>, let's get to know each other*
 2. Also notice several **az cli** commands the agent executed, to get insights on the resource group and resources context
 3. The agent collected context information and provides you with a summary, similar to below example:
 
@@ -196,7 +196,7 @@ az webapp show -g rg-srelab -n app-rcfylfyxlqkau --subscription 498ab842-<redact
 - handling unavailable specialized tools
 - starting azure resource
 
-> **Note**: Generative AI is non-determenistic, which means that each agent execution could be slightly different, using different steps, running different az cli commands,... depending on the workload, the outage cause or other. The mentioned steps are examples, so you can become familiar with the reasoning process of the SRE agent, from investigate, collecting and inspecting logs to determine possible mitigation steps.
+> **Note**: Generative AI is non-deterministic, which means that each agent execution could be slightly different, using different steps, running different az cli commands,... depending on the workload, the outage cause or other. The mentioned steps are examples, so you can become familiar with the reasoning process of the SRE agent, from investigate, collecting and inspecting logs to determine possible mitigation steps.
 
 10. After several investigative steps, srelabagent should detect **HTTP Error 403** (or **HTTP 503 or 500 would also be possible** from App Insights, followed by a new sequence of **az cli commands** to dig in further
 
